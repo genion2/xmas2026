@@ -1,7 +1,7 @@
 // 잠금 해제 + 하단 탭 + 오프라인(서비스워커) 공통 스크립트
 (function(){
 const ME=document.currentScript, ROOT=new URL(".",ME.src).href, SRC=ME.dataset.src, PAGE=ME.dataset.page||"";
-const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="WaV7z809NbPeicIEK42ttW7hOQpBV8SlZ/LS63kc";
+const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="ymCEv2gLqMd9nKmW33dQQpPj7iy/f3aAfvHBDni1";
 const norm=c=>String(c).toLowerCase().replace(/[^a-z0-9]/g,"");
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function keyOf(code){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(code)),"PBKDF2",false,["deriveKey"]);

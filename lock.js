@@ -1,7 +1,7 @@
 // 잠금 해제 + 하단 탭 + 오프라인(서비스워커) 공통 스크립트
 (function(){
 const ME=document.currentScript, ROOT=new URL(".",ME.src).href, SRC=ME.dataset.src, PAGE=ME.dataset.page||"";
-const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="Pj2ikN7oduLnjrsW0MGGec1SkpjO4/Jvu27L3R//";
+const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="0naT6rMJb5f6UJ0udvN3YxKV/Dqf5N2DL0Jvgm9l";
 const norm=c=>String(c).toLowerCase().replace(/[^a-z0-9]/g,"");
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function keyOf(code){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(code)),"PBKDF2",false,["deriveKey"]);
@@ -10,7 +10,7 @@ async function dec(key,txt){const a=b64(txt.trim());const p=await crypto.subtle.
 async function ok(code){try{return (await dec(await keyOf(code),CHECK))==="ok"}catch(e){return false}}
 const h=location.hash.match(/[#&]c=([^&]+)/);if(h){try{localStorage.setItem("xmas_code",norm(decodeURIComponent(h[1])))}catch(e){};document.cookie="xmas_code="+norm(decodeURIComponent(h[1]))+";path=/;max-age=31536000";history.replaceState(null,"",location.pathname)}
 const NAV=`<style>#xnav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;margin:0;z-index:99999;display:flex;background:rgba(255,255,255,.97);border-top:1px solid #ddd;padding-bottom:env(safe-area-inset-bottom);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;backdrop-filter:blur(8px)}#xnav a{flex:1;text-align:center;padding:7px 0 6px;color:#777;text-decoration:none;font-size:11px;line-height:1.3}#xnav a b{display:block;font-size:21px;font-weight:400}#xnav a.on{color:#c0612b;font-weight:700}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}</style>
-<nav id="xnav"><a href="${ROOT}itin.html" class="${PAGE=="itin"?"on":""}"><b>🗓️</b>일정</a><a href="${ROOT}weather.html" class="${PAGE=="weather"?"on":""}"><b>⛅</b>날씨</a><a href="${ROOT}budget.html" class="${PAGE=="budget"?"on":""}"><b>💰</b>가계부</a></nav>
+<nav id="xnav"><a href="${ROOT}itin.html" class="${PAGE=="itin"?"on":""}"><b>🗓️</b>일정</a><a href="${ROOT}weather.html" class="${PAGE=="weather"?"on":""}"><b>⛅</b>날씨</a><a href="${ROOT}budget.html" class="${PAGE=="budget"?"on":""}"><b>💰</b>지갑</a></nav>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("${ROOT}sw.js",{scope:"${ROOT}"});<\/script>`;
 function ask(msg){return new Promise(res=>{document.body.innerHTML=`<div style="font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;max-width:360px;margin:22vh auto 0;padding:24px;text-align:center"><div style="font-size:40px">🔒</div><h2 style="margin:8px 0">유럽 겨울여행</h2><p style="color:#777;font-size:14px">${msg}</p><input id="xc" autocomplete="off" autocapitalize="off" placeholder="접속 코드" style="width:100%;padding:13px;font-size:17px;border:1px solid #ccc;border-radius:10px;text-align:center"><button id="xb" style="width:100%;margin-top:10px;padding:13px;font-size:16px;border:0;border-radius:10px;background:#2f5d8a;color:#fff">열기</button></div>`;
  const go=()=>res(document.getElementById("xc").value);document.getElementById("xb").onclick=go;document.getElementById("xc").onkeydown=e=>{if(e.key==="Enter")go()}})}

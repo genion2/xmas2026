@@ -1,4 +1,4 @@
-const VER = "xmas-930227ceae", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
+const VER = "xmas-09f7020385", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
 const LIVE = /open-meteo\.com|geosphere\.at|weather\.gov\.hk|hko\.gov\.hk|script\.google|googleusercontent/;
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(FILES.map(f => c.add(new Request(f, {cache: "reload"})).catch(() => {})))).then(() => self.skipWaiting()));
@@ -14,6 +14,10 @@ self.addEventListener("fetch", e => {
     // 앱 파일: 저장본을 바로 보여주고, 연결되면 뒤에서 새 버전 확인
     e.respondWith(caches.open(VER).then(async c => {
       const hit = await c.match(r, {ignoreSearch: true});
+      if (/\.(enc|html)$|\/$/.test(new URL(r.url).pathname)) {   // 화면 내용: 인터넷 되면 항상 최신, 안 되면 저장본
+        try { const res = await fetch(r, {cache: "no-cache"}); if (res.ok) { c.put(r, res.clone()); return res } } catch (err) {}
+        return hit || Response.error();
+      }
       const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res }).catch(() => hit);
       return hit || net;
     }));

@@ -1,4 +1,4 @@
-const VER = "xmas-b83acbc097", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
+const VER = "xmas-e87e0698a1", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
 const LIVE = /open-meteo\.com|geosphere\.at|weather\.gov\.hk|hko\.gov\.hk|script\.google|googleusercontent/;
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(FILES.map(f => c.add(new Request(f, {cache: "reload"})).catch(() => {})))).then(() => self.skipWaiting()));

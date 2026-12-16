@@ -1,7 +1,7 @@
 // 잠금 해제 + 하단 탭 + 오프라인(서비스워커) 공통 스크립트
 (function(){
 const ME=document.currentScript, ROOT=new URL(".",ME.src).href, SRC=ME.dataset.src, PAGE=ME.dataset.page||"", KEEP=ME.dataset.keep==="1";
-const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="8e5eCSLrIuRD0YJUcv8IynUe/mRrgwJMAheHfIVx";
+const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="miWA1/P6Tch/pbXt3BtstlFmCU2njlmiWCsyHGzV";
 const norm=c=>String(c).toLowerCase().replace(/[^a-z0-9]/g,"");
 const b64=s=>{const t=atob(s),n=t.length,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=t.charCodeAt(i);return a};
 async function keyOf(code){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(code)),"PBKDF2",false,["deriveKey"]);
@@ -25,7 +25,7 @@ async function grab(url,opt,prog){const r=await fetch(url,opt);if(!r.ok)throw ne
  parts.push(dc.decode());return parts.join("")}
 let busy=false;
 async function refresh(c){if(busy)return;busy=true;pill("새 일정 받는 중…");
- try{const txt=await grab(SRC+"?xfresh="+Date.now(),{cache:"no-store"},p=>pill("새 일정 받는 중… "+p+"MB / 약 30MB"));
+ try{const txt=await grab(SRC+"?xfresh="+Date.now(),{cache:"no-store"},p=>pill("새 일정 받는 중… "+p+"MB / 약 40MB"));
   const rec=await pget();if(rec&&rec.fp===fpOf(txt)){pill("최신 일정이에요 ✓",2200);busy=false;return}
   const html=await dec(await getKey(c),txt);if(!/<\/body>/i.test(html))throw new Error("bad");
   if(!(await pset({html,fp:fpOf(txt),t:Date.now()})))await pset(null);

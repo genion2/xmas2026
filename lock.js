@@ -1,7 +1,7 @@
 // 잠금 해제 + 하단 탭 + 오프라인(서비스워커) 공통 스크립트
 (function(){
 const ME=document.currentScript, ROOT=new URL(".",ME.src).href, SRC=ME.dataset.src, PAGE=ME.dataset.page||"", KEEP=ME.dataset.keep==="1";
-const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="aWNfPmrKmBmEy9dV289ThE5z7IjSMcXpf23JQSAv";
+const SALT="tUZFMi7r79lM8G3ZcEYKgQ==", ITER=200000, CHECK="8e5eCSLrIuRD0YJUcv8IynUe/mRrgwJMAheHfIVx";
 const norm=c=>String(c).toLowerCase().replace(/[^a-z0-9]/g,"");
 const b64=s=>{const t=atob(s),n=t.length,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=t.charCodeAt(i);return a};
 async function keyOf(code){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(code)),"PBKDF2",false,["deriveKey"]);
@@ -21,11 +21,11 @@ function pill(msg,ms){let p=document.getElementById("xupd");if(!p){p=document.cr
 async function grab(url,opt,prog){const r=await fetch(url,opt);if(!r.ok)throw new Error("HTTP "+r.status);
  const n=+r.headers.get("content-length")||0;if(!prog||!n||!r.body||!r.body.getReader)return r.text();
  const rd=r.body.getReader(),dc=new TextDecoder(),parts=[];let got=0,last=-1;
- for(;;){const x=await rd.read();if(x.done)break;got+=x.value.length;parts.push(dc.decode(x.value,{stream:true}));const pc=Math.min(99,Math.floor(got*100/n));if(pc!==last){last=pc;prog(pc)}}
+ for(;;){const x=await rd.read();if(x.done)break;got+=x.value.length;parts.push(dc.decode(x.value,{stream:true}));const pc=Math.floor(got/1048576);if(pc!==last){last=pc;prog(pc)}}
  parts.push(dc.decode());return parts.join("")}
 let busy=false;
 async function refresh(c){if(busy)return;busy=true;pill("새 일정 받는 중…");
- try{const txt=await grab(SRC+"?xfresh="+Date.now(),{cache:"no-store"},p=>pill("새 일정 받는 중… "+p+"%"));
+ try{const txt=await grab(SRC+"?xfresh="+Date.now(),{cache:"no-store"},p=>pill("새 일정 받는 중… "+p+"MB / 약 30MB"));
   const rec=await pget();if(rec&&rec.fp===fpOf(txt)){pill("최신 일정이에요 ✓",2200);busy=false;return}
   const html=await dec(await getKey(c),txt);if(!/<\/body>/i.test(html))throw new Error("bad");
   if(!(await pset({html,fp:fpOf(txt),t:Date.now()})))await pset(null);

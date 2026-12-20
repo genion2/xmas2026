@@ -1,4 +1,4 @@
-const VER = "xmas-b4e59456fd", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
+const VER = "xmas-7c60b8388a", FILES = ["./", "index.html", "lock.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "weather.html", "weather.enc", "budget.html", "budget.enc", "itin.html", "itin.enc", "check.html", "check.enc", "plan/", "plan/index.html"];
 const LIVE = /open-meteo\.com|geosphere\.at|weather\.gov\.hk|hko\.gov\.hk|script\.google|googleusercontent/;
 // 일정 데이터(itin.enc, 약 55MB)는 버전과 상관없이 따로 보관: 앱 업데이트 때 다시 받지 않고, 일정 탭을 한 번 더 눌렀을 때만 새로 받음
 const IT = "xmas-itin", ITF = "itin.enc";
